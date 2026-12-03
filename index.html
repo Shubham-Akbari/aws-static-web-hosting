@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My AWS Static Website</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --text: #14213d;
+      --muted: #5a6478;
+      --accent: #1a6dd9;
+      --border: #dde3ec;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f1624;
+        --surface: #182236;
+        --text: #eef2f9;
+        --muted: #9aa6bd;
+        --accent: #6aa8ff;
+        --border: #2a3652;
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header, main, footer {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    header { padding-top: 64px; padding-bottom: 32px; }
+    h1 { font-size: clamp(2rem, 6vw, 3rem); line-height: 1.15; margin-bottom: 12px; }
+    header p { color: var(--muted); font-size: 1.1rem; max-width: 60ch; }
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+    h2 { font-size: 1.25rem; margin-bottom: 10px; }
+    ul { padding-left: 20px; color: var(--muted); }
+    li { margin-bottom: 6px; }
+    a { color: var(--accent); }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    footer { padding-top: 16px; padding-bottom: 48px; color: var(--muted); font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Hello from AWS S3 and CloudFront</h1>
+    <p>This website is hosted as a static site on Amazon S3 and delivered over HTTPS using Amazon CloudFront.</p>
+  </header>
+
+  <main>
+    <section>
+      <h2>About this project</h2>
+      <p style="color: var(--muted);">
+        I built this project to learn how static web hosting works on AWS. The files are stored in an S3 bucket,
+        and CloudFront serves them quickly from edge locations around the world.
+      </p>
+    </section>
+
+    <section>
+      <h2>Services used</h2>
+      <ul>
+        <li>Amazon S3: stores the website files</li>
+        <li>Amazon CloudFront: HTTPS and fast content delivery</li>
+        <li>Origin Access Control: keeps the bucket private</li>
+        <li>Route 53 and ACM (optional): custom domain and SSL certificate</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Try the error page</h2>
+      <p style="color: var(--muted);">
+        Open a page that does not exist, for example
+        <a href="/page-that-does-not-exist.html">/page-that-does-not-exist.html</a>,
+        to see the custom error page.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 My AWS Project. Hosted on AWS.</p>
+  </footer>
+</body>
+</html>
